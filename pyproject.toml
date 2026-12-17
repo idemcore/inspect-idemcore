@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inspect-idemcore"
+version = "0.1.0"
+description = "Inspect AI model provider for the Idemcore API: greedy decoding with a signed, verifiable receipt for every model call."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "Don Wick", email = "dev@idemcore.net" }]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+keywords = ["inspect-ai", "evaluation", "reproducibility", "idemcore", "receipts"]
+dependencies = [
+  "inspect-ai>=0.3.298",
+  "idemcore>=0.5.0,<0.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.urls]
+Homepage = "https://idemcore.net"
+Documentation = "https://idemcore.net/docs"
+Repository = "https://github.com/idemcore/inspect-idemcore"
+Issues = "https://github.com/idemcore/inspect-idemcore/issues"
+
+[project.scripts]
+inspect-idemcore = "inspect_idemcore.cli:main"
+
+# Inspect discovers extensions through this entry-point group (see Inspect docs: Extensions > Model APIs)
+[project.entry-points.inspect_ai]
+inspect_idemcore = "inspect_idemcore._registry"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+inspect_idemcore = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["src", "tests"]
